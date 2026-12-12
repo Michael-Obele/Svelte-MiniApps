@@ -1,6 +1,6 @@
 {
-  "lastProcessedCommit": "fbeed92c2c7f6d735420f21dbcec8b127781d984",
-  "generatedAt": "2026-12-12T08:13:30.511Z",
+  "lastProcessedCommit": "77275b460e79e7143a791225343846e7837b5592",
+  "generatedAt": "2026-12-12T08:17:07.696Z",
   "timeline": [
     {
       "date": "December 12, 2026",
@@ -23,6 +23,17 @@
       "type": "feature",
       "icon": "Rocket",
       "color": "from-green-500 to-emerald-500"
+    },
+    {
+      "date": "December 12, 2026",
+      "title": "fix(ci): skip Play upload when credentials missing",
+      "description": "Updated .github/workflows/android-build.yml",
+      "items": [
+        "fix(ci): skip Play upload when credentials missing (77275b4)"
+      ],
+      "type": "fix",
+      "icon": "Wrench",
+      "color": "from-blue-500 to-cyan-500"
     },
     {
       "date": "November 20, 2026",
