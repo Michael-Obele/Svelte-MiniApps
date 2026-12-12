@@ -46,6 +46,13 @@ The secondary CTA is reciprocity (try one without committing).
 					rel="noopener noreferrer"
 					class="text-primary hover:underline">read the code on GitHub</a
 				>
+				,
+				<a
+					href="https://github.com/Michael-Obele/Svelte-MiniApps/releases/download/android-latest/Svelte-MiniApps-android.apk"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-primary hover:underline">get the Android app</a
+				>
 				or
 				<a href="/hire" class="text-primary hover:underline">hire me</a> to build the next one.
 			</p>

@@ -8,6 +8,7 @@ Svelte Mini Apps is a collection of small, single-purpose applications designed 
 
 - [About](#about) 📝
 - [Built for Efficiency](#built-for-efficiency) 🛠️
+- [Android App](#android-app) 📱
 - [Getting Started](#getting-started) 🏁
 - [List of Apps](#list-of-apps) 📋
 - [Contributing](#contributing) 🤝
@@ -35,6 +36,15 @@ Svelte Mini Apps is a single Progressive Web App (PWA) featuring a collection of
 - Uses Shadcn-Svelte components by Shadcn
 - Uses Lucide-Svelte icons
 - Uses Lordicon for animated icons
+
+## Android App 📱
+
+The site also ships as an Android app built with Capacitor. CI builds the app on every push to `master` and `main`. The automatic changelog commits are skipped, so the bot does not trigger a second build.
+
+- [Download the latest Android app](https://github.com/Michael-Obele/Svelte-MiniApps/releases/download/android-latest/Svelte-MiniApps-android.apk)
+- [All releases](https://github.com/Michael-Obele/Svelte-MiniApps/releases)
+
+The rolling download above is the debug APK from the latest CI build, for testing and sideloading. Signed release builds are uploaded to Google Play and to per-version GitHub releases when the signing secrets are set.
 
 ## Getting Started 🏁
 

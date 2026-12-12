@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/ui/card';
 
+	import type { ComputedStats } from '../computed-stats';
+
 	let { computed, year } = $props<{
-		computed: any;
+		computed: ComputedStats;
 		year: string;
 	}>();
 </script>

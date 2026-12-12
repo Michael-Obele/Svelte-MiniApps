@@ -2,7 +2,8 @@
 	import { Input } from '@/ui/input/index.js';
 	import { Button } from '@/ui/button/index.js';
 	import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/card';
-	import { HelpCircle, Clock, TrendingUp, TriangleAlert } from '@lucide/svelte';
+	import { goto } from '$app/navigation';
+	import { HelpCircle, Clock, TrendingUp } from '@lucide/svelte';
 	import HowToUseDialog from '@/blocks/HowToUseDialog.svelte';
 	import { githubContributionTrackerHowToUse } from './how-to-use-config';
 	import { PersistedState } from '#lib/persisted-state/index.js';
@@ -29,13 +30,37 @@
 	const currentYear = new Date().getFullYear();
 	const suggestedYears = $derived([currentYear, currentYear - 1, currentYear - 2]);
 
-	// Dynamic href based on inputs
+	// Matches the server valibot schema in [user]/[year]/+page.server.ts
+	const USERNAME_REGEX = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+
+	const usernameError = $derived.by(() => {
+		const trimmed = username.trim();
+		if (trimmed && !USERNAME_REGEX.test(trimmed)) {
+			return 'Enter a valid GitHub username (letters, numbers, single hyphens; no spaces).';
+		}
+		return '';
+	});
+
+	const yearValid = $derived.by(() => {
+		const y = parseInt(year, 10);
+		return Number.isInteger(y) && y >= 2008 && y <= currentYear;
+	});
+
+	// Dynamic navigation target built from validated, encoded input
 	const trackerUrl = $derived(
-		username.trim() && year ? `/apps/github-contribution-tracker/${username.trim()}/${year}` : null
+		username.trim() && yearValid
+			? `/apps/github-contribution-tracker/${encodeURIComponent(username.trim())}/${year}`
+			: null
 	);
 
-	// Check if form is valid
-	const isValid = $derived(!!username.trim() && !!year);
+	const isValid = $derived(USERNAME_REGEX.test(username.trim()) && yearValid && !!trackerUrl);
+
+	function handleSubmit(event: SubmitEvent) {
+		event.preventDefault();
+		if (!trackerUrl || !isValid) return;
+		addToRecentSearches();
+		void goto(trackerUrl);
+	}
 
 	function loadRecentSearch(search: RecentSearch) {
 		username = search.username;
@@ -59,23 +84,6 @@
 		recentSearches.current = [newSearch, ...filtered].slice(0, 5);
 	}
 </script>
-
-<!-- Development Banner -->
-<div class="mx-auto my-4 max-w-6xl px-4">
-	<div
-		class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
-	>
-		<div class="flex items-center justify-between">
-			<div class="flex items-center gap-2">
-				<TriangleAlert class="h-5 w-5" />
-				<span class="font-medium">Development Mode</span>
-			</div>
-			<p class="text-sm">
-				This app is currently under development and may have bugs or incomplete features.
-			</p>
-		</div>
-	</div>
-</div>
 
 <div class="container mx-auto px-4 py-8">
 	<!-- Header -->
@@ -103,7 +111,7 @@
 				<CardDescription>Enter a GitHub username and year to view their activity</CardDescription>
 			</CardHeader>
 			<CardContent>
-				<div class="space-y-6">
+				<form class="space-y-6" onsubmit={handleSubmit}>
 					<div class="space-y-2">
 						<label for="username" class="text-sm font-medium">GitHub Username</label>
 						<Input
@@ -112,7 +120,14 @@
 							bind:value={username}
 							placeholder="e.g., torvalds, gaearon"
 							autocomplete="username"
+							aria-invalid={usernameError ? true : undefined}
+							aria-describedby={usernameError ? 'username-error' : undefined}
 						/>
+						{#if usernameError}
+							<p id="username-error" role="alert" class="text-destructive text-sm">
+								{usernameError}
+							</p>
+						{/if}
 					</div>
 
 					<div class="space-y-2">
@@ -128,6 +143,7 @@
 						<div class="flex flex-wrap gap-2">
 							{#each suggestedYears as suggestedYear (suggestedYear)}
 								<Button
+									type="button"
 									variant="outline"
 									size="sm"
 									onclick={() => (year = suggestedYear.toString())}
@@ -139,20 +155,11 @@
 						</div>
 					</div>
 
-					{#if trackerUrl}
-						<a href={trackerUrl} onclick={addToRecentSearches}>
-							<Button class="w-full">
-								<TrendingUp class="mr-2 h-4 w-4" />
-								Track Contributions
-							</Button>
-						</a>
-					{:else}
-						<Button disabled class="w-full">
-							<TrendingUp class="mr-2 h-4 w-4" />
-							Track Contributions
-						</Button>
-					{/if}
-				</div>
+					<Button type="submit" disabled={!isValid} class="w-full">
+						<TrendingUp class="mr-2 h-4 w-4" />
+						Track Contributions
+					</Button>
+				</form>
 			</CardContent>
 		</Card>
 
@@ -167,7 +174,7 @@
 			<CardContent>
 				{#if recentSearches.current.length > 0}
 					<div class="space-y-2">
-						{#each recentSearches.current as search (search.timestamp)}
+						{#each recentSearches.current as search (`${search.username}-${search.year}`)}
 							<Button
 								variant="ghost"
 								class="w-full justify-start text-left"

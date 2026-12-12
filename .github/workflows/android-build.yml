@@ -13,10 +13,11 @@ env:
   APP_ID: com.svelte.miniapps
 
 jobs:
-  # ── Debug APK — every push / PR ──
+  # ── Debug APK — every push / PR (skip_ci guard: changelog bot commits) ──
   debug-build:
     name: Debug APK
     runs-on: ubuntu-latest
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message || '', '[skip ci]')
     permissions:
       contents: write
 
@@ -94,8 +95,8 @@ jobs:
     name: Release AAB (signed)
     runs-on: ubuntu-latest
     if: >
-      github.ref == 'refs/heads/main'
-      || github.ref == 'refs/heads/master'
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      && !contains(github.event.head_commit.message || '', '[skip ci]')
     permissions:
       contents: write
     outputs:
@@ -152,6 +153,12 @@ jobs:
             echo "KEYSTORE_BASE64 not set — AAB will be unsigned"
           fi
 
+      - name: Fail if signing keystore secrets are missing
+        if: steps.keystore.outputs.keystore_file == ''
+        run: |
+          echo "::error title=Missing signing secrets::KEYSTORE_BASE64 secret is not set — refusing to build/upload an unsigned release AAB (Google Play rejects unsigned AABs). Set KEYSTORE_BASE64/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD secrets, or use the debug APK job for unsigned builds."
+          exit 1
+
       - name: Resolve app version
         id: version
         run: |
@@ -173,13 +180,6 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease -PversionCode=${{ steps.version.outputs.version_code }} -PversionName=${{ steps.version.outputs.version_name }}
 
-      - name: Build release AAB (unsigned — no keystore secrets)
-        if: steps.keystore.outputs.keystore_file == ''
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew bundleRelease -PversionCode=${{ steps.version.outputs.version_code }} -PversionName=${{ steps.version.outputs.version_name }}
-
       # Release-signed APK for sideloading: same applicationId and signature
       # as the Play AAB, so sideloaded installs update like Play installs.
       - name: Build release APK (signed)
@@ -189,13 +189,6 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease -PversionCode=${{ steps.version.outputs.version_code }} -PversionName=${{ steps.version.outputs.version_name }}
-
-      - name: Build release APK (unsigned — no keystore secrets)
-        if: steps.keystore.outputs.keystore_file == ''
         run: |
           cd android
           chmod +x gradlew
@@ -316,3 +309,44 @@ jobs:
           releaseFiles: ./aab/*.aab
           track: internal
           status: completed
+
+  # ── Publish the debug APK to a rolling "android-latest" GitHub Release ──
+  # Runs on every real push (not the changelog bot's [skip ci] commits) so the
+  # Releases page always has a downloadable Android build, secrets or not.
+  publish-debug-apk:
+    name: Publish Android APK (rolling)
+    runs-on: ubuntu-latest
+    needs: debug-build
+    if: >-
+      github.event_name == 'push'
+      && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      && !contains(github.event.head_commit.message || '', '[skip ci]')
+    permissions:
+      contents: write
+    steps:
+      - name: Download debug APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ env.APP_SLUG }}-v*-debug
+          merge-multiple: true
+          path: ./apk
+
+      - name: Publish to rolling android-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          APK_FILE=$(find ./apk -name '*.apk' | head -1)
+          STABLE="${{ env.APP_SLUG }}-android.apk"
+          cp "$APK_FILE" "$STABLE"
+          TAG="android-latest"
+          NOTES="Latest Android build from commit ${GITHUB_SHA:0:7} (${GITHUB_SHA}). Built by CI on every push; changelog bot commits are skipped. Direct download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${STABLE}"
+          if gh release view --repo "${GITHUB_REPOSITORY}" "$TAG" >/dev/null 2>&1; then
+            gh release upload --repo "${GITHUB_REPOSITORY}" "$TAG" "$STABLE" --clobber
+            gh release edit --repo "${GITHUB_REPOSITORY}" "$TAG" --notes "$NOTES"
+          else
+            gh release create --repo "${GITHUB_REPOSITORY}" "$TAG" "$STABLE" \
+              --title "Android app (latest build)" \
+              --notes "$NOTES" \
+              --prerelease
+          fi

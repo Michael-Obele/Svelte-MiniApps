@@ -1,14 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { PersistedState } from '#lib/persisted-state/index.js';
-	import { FlexiBoard, FlexiTarget, FlexiWidget } from 'svelte-flexiboards';
-	import { Plus, X, Edit, Check, AlertTriangle, HelpCircle } from '@lucide/svelte';
+	import {
+		FlexiBoard,
+		FlexiTarget,
+		type FlexiBoardController,
+		type FlexiTargetController,
+		type FlexiWidgetController
+	} from 'svelte-flexiboards';
+	import { Plus, X, Edit, Check, HelpCircle } from '@lucide/svelte';
 	import HowToUseDialog from '@/blocks/HowToUseDialog.svelte';
 	import { todoListHowToUse } from './how-to-use-config';
 	import TodoItem from '#lib/components/todo/todo-item.svelte';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
-	import * as Alert from '#lib/components/ui/alert/index.js';
 	import Button from '#lib/components/ui/button/button.svelte';
 	import Input from '#lib/components/ui/input/input.svelte';
 	import {
@@ -23,8 +28,7 @@
 		setEditingColumnTitle,
 		setAddingTodo,
 		setEditingTodo,
-		resetUIState,
-		toggleTodoCompleted
+		resetUIState
 	} from '#lib/stores/todo-store.svelte.js';
 	import type { Column, Todo, SlotItemMap } from '#lib/types.js';
 
@@ -103,43 +107,73 @@
 		}
 	}
 
-	// Handle drag and drop
-	function handleDrop(e: CustomEvent) {
-		const { fromTarget, toTarget, widget } = e.detail;
-		if (!fromTarget || !toTarget || !widget || !widget.element) return;
+	// Drag-and-drop sync.
+	// svelte-flexiboards 0.1.1 exposes no drop event or callback: its board moves
+	// widgets between targets internally on pointerup (provider.moveWidget), and
+	// FlexiWidgetController.target is reactive $state. The target instance carries
+	// a runtime "key" (the FlexiTarget key prop = column id) even though the public
+	// FlexiTargetController type omits it. So: register each widget on creation
+	// (metadata: { todoId, columnId }), then mirror target changes into the store.
+	// moveTodo appends to the destination column (the lib gives no drop index).
+	let boardCtrl: FlexiBoardController | undefined;
+	const targetCtrls = new Map<string, FlexiTargetController>();
+	let widgets = $state<FlexiWidgetController[]>([]);
+	const syncedColumnByTodo = new Map<string, string>();
 
-		// Find the parent div with the data-todo-id attribute
-		const todoElement = widget.element.closest('[data-todo-id]');
-		if (!todoElement) return;
+	function registerWidget(widget: FlexiWidgetController) {
+		const todoId = widget.metadata?.todoId as string | undefined;
+		const columnId = widget.metadata?.columnId as string | undefined;
+		if (!todoId || !columnId) return;
+		syncedColumnByTodo.set(todoId, columnId);
+		// Defer: onfirstcreate fires during FlexiWidget init (render phase).
+		queueMicrotask(() => {
+			if (!widgets.includes(widget)) widgets = [...widgets, widget];
+		});
+	}
 
-		const todoId = todoElement.getAttribute('data-todo-id');
-		const fromColumnId = fromTarget.id;
-		const toColumnId = toTarget.id;
-
-		if (fromColumnId && toColumnId && todoId) {
-			moveTodo(fromColumnId, toColumnId, todoId);
+	// Keyboard alternative to dragging: ask the board to move the widget to the
+	// next column's target; the sync effect below mirrors that into the store.
+	function handleMoveNext(todoId: string, columnId: string) {
+		const cols = todoStore.current.columns;
+		const next = cols[cols.findIndex((c) => c.id === columnId) + 1];
+		if (!next) return;
+		const widget = widgets.find((w) => w.metadata?.todoId === todoId);
+		const to = targetCtrls.get(next.id);
+		if (widget && to && boardCtrl) {
+			boardCtrl.moveWidget(widget, widget.target, to);
+		} else {
+			moveTodo(columnId, next.id, todoId);
 		}
 	}
 
-	// Listen for toggle complete events
-	onMount(() => {
-		const handleToggleComplete = (e: CustomEvent) => {
-			const { todoId, columnId } = e.detail;
-			if (todoId && columnId) {
-				toggleTodoCompleted(columnId, todoId);
+	$effect(() => {
+		const storeTodoIds = new Set(
+			todoStore.current.columns.flatMap((c) => c.todos.map((t) => t.id))
+		);
+		for (const widget of [...widgets]) {
+			const todoId = widget.metadata?.todoId as string | undefined;
+			if (!todoId) continue;
+			if (!storeTodoIds.has(todoId)) {
+				// Todo (or its column) was deleted in the store: remove the now-zombie widget.
+				widgets = widgets.filter((w) => w !== widget);
+				syncedColumnByTodo.delete(todoId);
+				if (widget.target) widget.delete();
+				continue;
 			}
-		};
+			const targetKey = (widget.target as unknown as { key?: string } | undefined)?.key;
+			const prev = syncedColumnByTodo.get(todoId);
+			if (targetKey && prev && targetKey !== prev) {
+				syncedColumnByTodo.set(todoId, targetKey);
+				moveTodo(prev, targetKey, todoId);
+			}
+		}
+	});
 
-		document.addEventListener('toggleComplete', handleToggleComplete as EventListener);
-
-		// Show how-to guide for new users
+	// Show how-to guide for new users
+	onMount(() => {
 		if (!hasSeenGuide.current) {
 			showHowToUseDialog = true;
 		}
-
-		return () => {
-			document.removeEventListener('toggleComplete', handleToggleComplete as EventListener);
-		};
 	});
 
 	// Theme classes for styling
@@ -148,14 +182,6 @@
 			'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm w-80 h-full flex flex-col'
 	};
 </script>
-
-<Alert.Root variant="default" class="mx-auto mb-4 max-w-3xl">
-	<AlertTriangle color="#f97316" class="h-4 w-4" />
-	<Alert.Title>Beta Version</Alert.Title>
-	<Alert.Description>
-		This app is in beta. Features may be unstable or incomplete.
-	</Alert.Description>
-</Alert.Root>
 
 <div class="flex h-full w-full flex-col p-4">
 	<div class="mb-6 flex items-center justify-between">
@@ -174,7 +200,12 @@
 	</div>
 
 	<div class="flex-1 overflow-x-auto">
-		<FlexiBoard class="flex min-h-[calc(100vh-200px)] gap-4 p-4">
+		<FlexiBoard
+			class="flex min-h-[calc(100vh-200px)] gap-4 p-4"
+			onfirstcreate={(b) => {
+				boardCtrl = b;
+			}}
+		>
 			{#each columns as column (column?.id)}
 				<div>
 					<Card.Root class={themeClasses.target}>
@@ -201,10 +232,22 @@
 										}}
 										class="flex-1"
 									/>
-									<Button variant="ghost" size="icon" onclick={() => saveColumnName()} class="ml-2">
+									<Button
+										variant="ghost"
+										size="icon"
+										onclick={() => saveColumnName()}
+										aria-label="Save column title"
+										class="ml-2"
+									>
 										<Check size={16} />
 									</Button>
-									<Button variant="ghost" size="icon" onclick={() => resetUIState()} class="ml-1">
+									<Button
+										variant="ghost"
+										size="icon"
+										onclick={() => resetUIState()}
+										aria-label="Cancel editing column title"
+										class="ml-1"
+									>
 										<X size={16} />
 									</Button>
 								</div>
@@ -227,6 +270,7 @@
 											variant="ghost"
 											size="icon"
 											onclick={() => column?.id && editColumnName(column.id)}
+											aria-label="Edit column title"
 										>
 											<Edit size={16} />
 										</Button>
@@ -234,6 +278,7 @@
 											variant="ghost"
 											size="icon"
 											onclick={() => column?.id && handleDeleteColumn(column.id)}
+											aria-label="Delete column"
 										>
 											<X size={16} />
 										</Button>
@@ -244,21 +289,22 @@
 
 						<FlexiTarget
 							key={column?.id || 'empty-column'}
+							onfirstcreate={(t) => {
+								targetCtrls.set(column?.id || '', t);
+							}}
 							class={`min-h-[100px] flex-1 overflow-y-auto transition-all duration-300 ${
 								column?.todos?.some((t) => t.completed) ? 'bg-green-50/20 dark:bg-green-900/10' : ''
 							}`}
 						>
 							{#each column?.todos || [] as todo (todo.id)}
-								<div data-todo-id={todo.id}>
-									<FlexiWidget metadata={{ todo, columnId: column?.id }}>
-										<TodoItem
-											{todo}
-											columnId={column?.id || ''}
-											onEdit={handleEditTodo}
-											onDelete={handleDeleteTodo}
-										/>
-									</FlexiWidget>
-								</div>
+								<TodoItem
+									{todo}
+									columnId={column?.id || ''}
+									onEdit={handleEditTodo}
+									onDelete={handleDeleteTodo}
+									onMoveNext={handleMoveNext}
+									onfirstcreate={registerWidget}
+								/>
 							{/each}
 						</FlexiTarget>
 
@@ -286,10 +332,22 @@
 										}}
 										class="flex-1"
 									/>
-									<Button variant="ghost" size="icon" onclick={() => saveNewTodo()} class="ml-2">
+									<Button
+										variant="ghost"
+										size="icon"
+										onclick={() => saveNewTodo()}
+										aria-label="Save new todo"
+										class="ml-2"
+									>
 										<Check size={16} />
 									</Button>
-									<Button variant="ghost" size="icon" onclick={() => resetUIState()} class="ml-1">
+									<Button
+										variant="ghost"
+										size="icon"
+										onclick={() => resetUIState()}
+										aria-label="Cancel adding todo"
+										class="ml-1"
+									>
 										<X size={16} />
 									</Button>
 								</div>

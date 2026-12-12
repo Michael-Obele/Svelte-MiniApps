@@ -222,6 +222,70 @@
 		return () => clearInterval(id);
 	});
 
+	// ─── Readout ticker (adapted from sv-animations NumberTicker) ──────────
+	// Spring (stiffness 100, damping 60) + Intl formatting per
+	// https://sv-animations.vercel.app/r/number-ticker.json — native rAF, no
+	// motion-sv dependency. SSR/no-JS shows the final value; the animated span
+	// is aria-hidden with an sr-only final value beside it.
+	let tempoRef: HTMLSpanElement | null = $state(null);
+	let reposRef: HTMLSpanElement | null = $state(null);
+	let tickerFrames: number[] = [];
+	const fmtInt = new Intl.NumberFormat('en-US');
+
+	function tickValue(el: HTMLSpanElement | null, target: number) {
+		if (!el || !target) return;
+		const start = performance.now();
+		let velocity = 0;
+		let position = 0;
+		const step = (now: number) => {
+			const dt = 16.67 / 1000;
+			velocity += (-100 * (position - target) - 60 * velocity) * dt;
+			position += velocity * dt;
+			el.textContent = fmtInt.format(Math.round(position));
+			const settled = Math.abs(velocity) < 0.01 && Math.abs(position - target) < 0.01;
+			if (!settled && now - start < 4000) {
+				tickerFrames.push(requestAnimationFrame(step));
+			} else {
+				el.textContent = fmtInt.format(target);
+			}
+		};
+		tickerFrames.push(requestAnimationFrame(step));
+	}
+
+	// ─── Eyebrow scramble (adapted from sv-animations ScrambleHover) ────────
+	// Sequential reveal from the centre, charset "01<>/{}[]", 35ms ticks per
+	// https://sv-animations.vercel.app/fancy/scramble-hover — monospace glyphs
+	// keep the line width fixed, so there is no layout shift.
+	const SCRAMBLE_TEXT = 'PERSONAL SHIPPING MACHINE';
+	const SCRAMBLE_CHARS = '01<>/{}[]';
+	let scrambleDisplay = $state(SCRAMBLE_TEXT);
+	let scrambleTimer: ReturnType<typeof setInterval> | null = null;
+
+	function stopScramble() {
+		if (scrambleTimer) clearInterval(scrambleTimer);
+		scrambleTimer = null;
+		scrambleDisplay = SCRAMBLE_TEXT;
+	}
+
+	function scrambleEyebrow() {
+		if (reducedMotion || scrambleTimer) return;
+		const revealed = new Set<number>();
+		const mid = Math.floor(SCRAMBLE_TEXT.length / 2);
+		scrambleTimer = setInterval(() => {
+			const offset = Math.floor(revealed.size / 2);
+			const idx = revealed.size % 2 === 0 ? mid + offset : mid - offset - 1;
+			if (idx >= 0 && idx < SCRAMBLE_TEXT.length) revealed.add(idx);
+			scrambleDisplay = SCRAMBLE_TEXT.split('')
+				.map((ch, i) =>
+					ch === ' ' || revealed.has(i)
+						? ch
+						: SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+				)
+				.join('');
+			if (revealed.size >= SCRAMBLE_TEXT.length) stopScramble();
+		}, 35);
+	}
+
 	onMount(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		reducedMotion = mq.matches;
@@ -229,7 +293,15 @@
 			reducedMotion = e.matches;
 		};
 		mq.addEventListener('change', onChange);
-		return () => mq.removeEventListener('change', onChange);
+		if (!mq.matches) {
+			tickValue(tempoRef, Number(CONTRIB_12MO.replace(',', '')));
+			tickValue(reposRef, publicRepos ?? 0);
+		}
+		return () => {
+			mq.removeEventListener('change', onChange);
+			tickerFrames.forEach((f) => cancelAnimationFrame(f));
+			stopScramble();
+		};
 	});
 </script>
 
@@ -248,7 +320,7 @@
 		>
 			<a
 				href="/"
-				class="machine-mono group inline-flex items-center text-xs tracking-[0.25em] text-[#8a8a8a] transition-colors hover:text-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
+				class="machine-mono group inline-flex min-h-11 items-center text-xs tracking-[0.25em] text-[#a3a3a3] transition-colors hover:text-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
 			>
 				<ArrowLeft class="mr-2 size-3.5 transition-transform group-hover:-translate-x-0.5" />
 				BACK TO HOME
@@ -275,8 +347,13 @@
 
 		<!-- ── Machine face ─────────────────────────────────────────────── -->
 		<section class="mb-16" aria-label="Intro">
-			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#8a8a8a]">
-				PERSONAL SHIPPING MACHINE
+			<p
+				class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#a3a3a3]"
+				onmouseenter={scrambleEyebrow}
+				onmouseleave={stopScramble}
+			>
+				<span class="sr-only">{SCRAMBLE_TEXT}</span>
+				<span aria-hidden="true">{scrambleDisplay}</span>
 			</p>
 			<div class="grid items-end gap-10 lg:grid-cols-5 lg:gap-12">
 				<div class="lg:col-span-3">
@@ -318,41 +395,47 @@
 				>
 					<div class="grid grid-cols-3 gap-4">
 						<div>
-							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#8a8a8a]">SHIPPING TEMPO</p>
+							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#a3a3a3]">SHIPPING TEMPO</p>
 							<p
-								class="machine-mono mt-2 text-2xl font-bold text-[#ff3b30] drop-shadow-[0_0_10px_rgba(255,59,48,0.45)]"
+								class="machine-mono mt-2 text-2xl font-bold text-[#ff3b30] tabular-nums drop-shadow-[0_0_10px_rgba(255,59,48,0.45)]"
 							>
-								{CONTRIB_12MO}
+								<span class="sr-only">{CONTRIB_12MO}</span>
+								<span aria-hidden="true" bind:this={tempoRef}>{CONTRIB_12MO}</span>
 							</p>
-							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#8a8a8a]">
+							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#a3a3a3]">
 								CONTRIB / 12 MO
 							</p>
 						</div>
 						<div>
-							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#8a8a8a]">PUBLIC REPOS</p>
+							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#a3a3a3]">PUBLIC REPOS</p>
 							<p
-								class="machine-mono mt-2 text-2xl font-bold text-[#ff3b30] drop-shadow-[0_0_10px_rgba(255,59,48,0.45)]"
+								class="machine-mono mt-2 text-2xl font-bold text-[#ff3b30] tabular-nums drop-shadow-[0_0_10px_rgba(255,59,48,0.45)]"
 							>
-								{publicRepos ?? '—'}
+								{#if publicRepos !== null}
+									<span class="sr-only">{publicRepos}</span>
+									<span aria-hidden="true" bind:this={reposRef}>{publicRepos}</span>
+								{:else}
+									—
+								{/if}
 							</p>
-							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#8a8a8a]">
+							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#a3a3a3]">
 								LIVE FROM API
 							</p>
 						</div>
 						<div>
-							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#8a8a8a]">LAST COMMIT</p>
+							<p class="machine-mono text-[10px] tracking-[0.2em] text-[#a3a3a3]">LAST COMMIT</p>
 							<p
 								class="machine-mono mt-2 text-base font-bold whitespace-nowrap text-[#ff3b30] drop-shadow-[0_0_10px_rgba(255,59,48,0.45)] md:text-lg"
 							>
 								{lastCommit ?? '—'}
 							</p>
-							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#8a8a8a]">
+							<p class="machine-mono mt-1 text-[10px] tracking-[0.15em] text-[#a3a3a3]">
 								SVELTE-MINIAPPS
 							</p>
 						</div>
 					</div>
 					<p
-						class="machine-mono mt-4 border-t border-[#232323] pt-3 text-[10px] tracking-[0.1em] text-[#8a8a8a]"
+						class="machine-mono mt-4 border-t border-[#232323] pt-3 text-[10px] tracking-[0.1em] text-[#a3a3a3]"
 					>
 						* CONTRIBUTION COUNT VERIFIED 2026-08-09
 					</p>
@@ -367,7 +450,7 @@
 			>
 				<div class="mb-5 flex flex-wrap items-center justify-between gap-3">
 					<div class="flex items-center gap-3">
-						<p class="machine-mono text-xs tracking-[0.3em] text-[#8a8a8a]">16-WEEK SHIPPING LOG</p>
+						<p class="machine-mono text-xs tracking-[0.3em] text-[#a3a3a3]">16-WEEK SHIPPING LOG</p>
 						<span
 							class="machine-mono inline-flex items-center gap-1.5 rounded-full border border-[#2e2e2e] bg-[#1a1a1a] px-2.5 py-1 text-[10px] tracking-[0.15em] text-[#4ade80]"
 						>
@@ -378,13 +461,14 @@
 						</span>
 					</div>
 					<div class="flex items-center gap-3">
-						<p class="machine-mono text-[10px] tracking-[0.2em] text-[#ff3b30]">
+						<p aria-live="polite" class="machine-mono text-[10px] tracking-[0.2em] text-[#ff3b30]">
 							{selectedReadout}
 						</p>
 						<button
 							type="button"
-							class="machine-mono inline-flex items-center gap-1.5 rounded-md border border-[#2e2e2e] bg-[#1a1a1a] px-3 py-1.5 text-[11px] tracking-[0.15em] text-[#f2f2f2] transition-colors hover:border-[#ff3b30]/60 focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
+							class="machine-mono inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[#2e2e2e] bg-[#1a1a1a] px-3 py-1.5 text-[11px] tracking-[0.15em] text-[#f2f2f2] transition-colors hover:border-[#ff3b30]/60 focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 							aria-label={running ? 'Stop the chase light' : 'Start the chase light'}
+							disabled={reducedMotion}
 							onclick={() => (running = !running)}
 						>
 							{#if running}
@@ -400,19 +484,19 @@
 
 				{#if signalLost}
 					<div
-						class="machine-mono flex h-16 items-center justify-center rounded-md border border-dashed border-[#2e2e2e] text-[11px] tracking-[0.2em] text-[#8a8a8a]"
+						class="machine-mono flex h-16 items-center justify-center rounded-md border border-dashed border-[#2e2e2e] text-[11px] tracking-[0.2em] text-[#a3a3a3]"
 					>
 						SIGNAL LOST — LIVE FEED UNAVAILABLE
 					</div>
 				{:else}
 					<!-- Keys: one unbroken line, never wraps, scales. On the smallest
-							screens it scrolls to keep every key a 24px+ touch target. -->
+							screens it scrolls to keep every key a 44px touch target. -->
 					<div
 						class="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0"
 						role="group"
 						aria-label="Weekly commit log"
 					>
-						<div class="flex w-full min-w-[432px] gap-[3px] md:min-w-0 md:gap-1">
+						<div class="flex w-full min-w-[749px] gap-[3px] md:min-w-0 md:gap-1">
 							{#each Array.from({ length: 16 }) as _, i (i)}
 								{@const w = weekOf(i)}
 								{@const lit = !!w && w.commits > 0}
@@ -428,37 +512,41 @@
 										: ''} {selected ? 'ring-2 ring-[#f2f2f2]/90' : ''}"
 									aria-label="Week {i + 1}: {lit ? w.commits : 0} commits"
 									aria-pressed={selected}
-									onclick={() => (selectedWeek = i)}
+									onclick={() => (selectedWeek = selectedWeek === i ? null : i)}
 								>
 									<span
+										aria-hidden="true"
 										class="size-1.5 shrink-0 rounded-full transition-colors {heavy
 											? 'bg-[#ffa500] shadow-[0_0_8px_rgba(255,165,0,0.95)]'
 											: lit
 												? 'bg-[#ff3b30] shadow-[0_0_8px_rgba(255,59,48,0.95)]'
 												: 'bg-[#3a3a3a]'}"
 									></span>
-									<span class="block w-full flex-1"></span>
+									<span class="block w-full flex-1" aria-hidden="true"></span>
 								</button>
 							{/each}
 						</div>
-					</div>
-					<!-- Quarter markers -->
-					<div class="mt-2 flex w-full gap-[3px] md:gap-1" aria-hidden="true">
-						{#each Array.from({ length: 16 }) as _, i (i)}
-							<span class="min-w-0 flex-1 text-left">
-								{#if i % 4 === 0}
-									<span class="machine-mono text-[10px] text-[#8a8a8a]">{i + 1}</span>
-								{/if}
-							</span>
-						{/each}
+						<!-- Quarter markers -->
+						<div
+							class="mt-2 flex w-full min-w-[749px] gap-[3px] md:min-w-0 md:gap-1"
+							aria-hidden="true"
+						>
+							{#each Array.from({ length: 16 }) as _, i (i)}
+								<span class="min-w-0 flex-1 text-left">
+									{#if i % 4 === 0}
+										<span class="machine-mono text-[10px] text-[#a3a3a3]">{i + 1}</span>
+									{/if}
+								</span>
+							{/each}
+						</div>
 					</div>
 					<div
 						class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#232323] pt-4"
 					>
-						<p class="machine-mono text-[10px] tracking-[0.2em] text-[#8a8a8a]">
+						<p class="machine-mono text-[10px] tracking-[0.2em] text-[#a3a3a3]">
 							STEPS 1–4 RED · 5–8 ORANGE · 9–12 YELLOW · 13–16 WHITE
 						</p>
-						<p class="machine-mono text-[10px] tracking-[0.2em] text-[#8a8a8a]">
+						<p class="machine-mono text-[10px] tracking-[0.2em] text-[#a3a3a3]">
 							CLICK A STEP TO INSPECT
 						</p>
 					</div>
@@ -468,27 +556,27 @@
 
 		<!-- ── Spec sheet ───────────────────────────────────────────────── -->
 		<section class="mb-16" id="spec" aria-label="Spec sheet">
-			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#8a8a8a]">SPEC SHEET</p>
+			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#a3a3a3]">SPEC SHEET</p>
 			<dl
 				class="divide-y divide-[#232323] rounded-xl border border-[#2e2e2e] bg-[#1a1a1a] px-6 shadow-[0_8px_24px_rgba(0,0,0,0.5)] md:px-8"
 			>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">MODEL</dt>
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">MODEL</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">Full-stack software engineer</dd>
 				</div>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">DAY JOB</dt>
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">DAY JOB</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">Network engineer</dd>
 				</div>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">BUILDS</dt>
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">BUILDS</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">
 						Web apps · desktop (Tauri) · mobile (Capacitor) · libraries · Vite plugins · MCP servers
 						· backend services (Go)
 					</dd>
 				</div>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">
 						CORE STACK
 					</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">
@@ -496,13 +584,13 @@
 					</dd>
 				</div>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">LICENSE</dt>
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">LICENSE</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">
 						MIT — everything I build is open source
 					</dd>
 				</div>
 				<div class="grid gap-1 py-4 md:grid-cols-3 md:gap-4">
-					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#8a8a8a]">RESPONSE</dt>
+					<dt class="machine-mono pt-0.5 text-[10px] tracking-[0.25em] text-[#a3a3a3]">RESPONSE</dt>
 					<dd class="text-sm text-[#f2f2f2] md:col-span-2">Replies within 24 hours</dd>
 				</div>
 			</dl>
@@ -511,14 +599,14 @@
 		<!-- ── Pattern banks: featured projects ─────────────────────────── -->
 		<section class="mb-16" id="banks" aria-label="Featured projects">
 			<div class="mb-6 flex items-end justify-between gap-4">
-				<p class="machine-mono text-xs tracking-[0.35em] text-[#8a8a8a]">PATTERN BANKS</p>
+				<p class="machine-mono text-xs tracking-[0.35em] text-[#a3a3a3]">PATTERN BANKS</p>
 				<a
 					href="https://github.com/Michael-Obele"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="machine-mono inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] text-[#8a8a8a] transition-colors hover:text-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
+					class="machine-mono inline-flex min-h-11 items-center gap-1.5 text-[11px] tracking-[0.2em] text-[#a3a3a3] transition-colors hover:text-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
 				>
-					137 REPOS ON GITHUB
+					{publicRepos ?? 137} REPOS ON GITHUB
 					<ExternalLink class="size-3.5" />
 				</a>
 			</div>
@@ -554,7 +642,7 @@
 									href={project.link}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="rounded-md p-1.5 text-[#8a8a8a] transition-colors hover:bg-[#ff3b30]/10 hover:text-[#ff3b30] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
+									class="inline-flex size-11 items-center justify-center rounded-md text-[#a3a3a3] transition-colors hover:bg-[#ff3b30]/10 hover:text-[#ff3b30] focus-visible:ring-2 focus-visible:ring-[#ff3b30] focus-visible:outline-none"
 									aria-label="Open {project.name} on GitHub"
 								>
 									<ExternalLink class="size-4" />
@@ -572,12 +660,13 @@
 							{/each}
 						</div>
 						<div
-							class="machine-mono flex flex-wrap items-center gap-4 text-[11px] tracking-[0.15em] text-[#8a8a8a]"
+							class="machine-mono flex flex-wrap items-center gap-4 text-[11px] tracking-[0.15em] text-[#a3a3a3]"
 						>
 							{#each project.stats as stat (project.repo + '-' + stat.kind)}
 								<span class="inline-flex items-center gap-1.5">
 									<stat.icon class="size-3.5 text-[#ffd600]" />
 									<span class="text-[#f2f2f2]">{stat.value}</span>
+									<span class="sr-only"> {stat.kind}</span>
 									{stat.suffix ?? ''}
 								</span>
 							{/each}
@@ -589,7 +678,7 @@
 
 		<!-- ── Instrument tracks: skills ────────────────────────────────── -->
 		<section class="mb-16" aria-label="Skills">
-			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#8a8a8a]">INSTRUMENT TRACKS</p>
+			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#a3a3a3]">INSTRUMENT TRACKS</p>
 			<div
 				class="rounded-xl border border-[#2e2e2e] bg-[#1a1a1a] p-6 shadow-[0_8px_24px_rgba(0,0,0,0.5)] md:p-8"
 			>
@@ -625,7 +714,7 @@
 
 		<!-- ── Patch bay: contact ───────────────────────────────────────── -->
 		<section class="mb-16" aria-label="Contact">
-			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#8a8a8a]">PATCH BAY</p>
+			<p class="machine-mono mb-4 text-xs tracking-[0.35em] text-[#a3a3a3]">PATCH BAY</p>
 			<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
 				{#each jacks as jack (jack.label)}
 					<a
@@ -697,7 +786,7 @@
 							<ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
 						</a>
 						<p
-							class="machine-mono inline-flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8a8a8a]"
+							class="machine-mono inline-flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#a3a3a3]"
 						>
 							<Clock class="size-3.5" />
 							REPLIES WITHIN 24 HOURS

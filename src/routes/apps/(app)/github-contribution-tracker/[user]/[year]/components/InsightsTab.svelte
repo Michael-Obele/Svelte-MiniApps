@@ -3,8 +3,10 @@
 	import { Button } from '@/ui/button';
 	import { goto } from '$app/navigation';
 
+	import type { ComputedStats } from '../computed-stats';
+
 	let { computed, year, username } = $props<{
-		computed: any;
+		computed: ComputedStats;
 		year: string;
 		username: string;
 	}>();

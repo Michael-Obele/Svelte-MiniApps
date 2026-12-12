@@ -6,16 +6,18 @@
 	import { format as formatDate, startOfWeek } from 'date-fns';
 	import { cubicInOut } from 'svelte/easing';
 
+	import type { ComputedStats } from '../computed-stats';
+
 	let { computed, chartConfig, year } = $props<{
-		computed: any;
-		chartConfig: any;
+		computed: ComputedStats;
+		chartConfig: Chart.ChartConfig;
 		year: string;
 	}>();
 
 	// Weekly aggregation for line chart
 	const weeklyData = $derived.by(() => {
 		const weeks: Record<string, { date: Date; contributions: number; weekLabel: string }> = {};
-		computed.calendarData.forEach((d: any) => {
+		computed.calendarData.forEach((d: ComputedStats['calendarData'][number]) => {
 			const weekStart = startOfWeek(new Date(d.date), { weekStartsOn: 1 });
 			const key = weekStart.toISOString().split('T')[0];
 			if (!weeks[key]) {
@@ -28,7 +30,7 @@
 
 	// Pie chart data for contribution types
 	const pieData = $derived(
-		computed.contributionTypes.map((t: any) => ({
+		computed.contributionTypes.map((t: ComputedStats['contributionTypes'][number]) => ({
 			type: t.label,
 			count: t.value
 		}))
@@ -40,7 +42,7 @@
 	const dayOfWeekData = $derived.by(() => {
 		const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 		const totals = [0, 0, 0, 0, 0, 0, 0];
-		computed.calendarData.forEach((d: any) => {
+		computed.calendarData.forEach((d: ComputedStats['calendarData'][number]) => {
 			const dow = new Date(d.date).getDay();
 			totals[dow] += d.value;
 		});
@@ -88,7 +90,9 @@
 						{#snippet tooltip()}
 							<Chart.Tooltip
 								labelFormatter={(month: string) => {
-									const monthData = computed.monthlyData.find((d: any) => d.month === month);
+									const monthData = computed.monthlyData.find(
+										(d: ComputedStats['monthlyData'][number]) => d.month === month
+									);
 									return monthData ? formatDate(monthData.date, 'MMMM yyyy') : month;
 								}}
 								hideLabel={false}
@@ -108,7 +112,7 @@
 				<CardDescription>Breakdown of contribution categories</CardDescription>
 			</CardHeader>
 			<CardContent>
-				{#if pieData.length > 0 && pieData.some((d: any) => d.count > 0)}
+				{#if pieData.length > 0 && pieData.some((d: (typeof pieData)[number]) => d.count > 0)}
 					<div class="h-[280px]">
 						<PieChart data={pieData} key="type" value="count" cRange={pieColors} innerRadius={-30}>
 							{#snippet tooltip()}
@@ -178,7 +182,7 @@
 		<CardContent>
 			<div class="h-[250px]">
 				<AreaChart
-					data={computed.calendarData.map((d: any) => ({
+					data={computed.calendarData.map((d: ComputedStats['calendarData'][number]) => ({
 						date: new Date(d.date),
 						contributions: d.value
 					}))}
@@ -258,7 +262,7 @@
 			<div class="space-y-3">
 				{#each computed.languageBreakdown as lang, i (lang.name)}
 					{@const totalRepos = computed.languageBreakdown.reduce(
-						(sum: number, l: any) => sum + l.count,
+						(sum: number, l: ComputedStats['languageBreakdown'][number]) => sum + l.count,
 						0
 					)}
 					{@const percentage = ((lang.count / totalRepos) * 100).toFixed(1)}

@@ -57,7 +57,7 @@ export function done() {
 		{
 			name: 'github-contribution-tracker',
 			time: '2025-08-20T00:00:00.000Z',
-			update: '2025-10-31T00:00:00.000Z'
+			update: '2026-12-12T00:00:00.000Z'
 		},
 		{ name: 'qr-code-generator', time: '2025-07-10T00:00:00.000Z' },
 		{ name: 'dictionary-app', time: '2025-09-05T00:00:00.000Z' },
@@ -73,7 +73,11 @@ export function done() {
 			time: '2025-08-10T00:00:00.000Z',
 			update: '2026-05-27T00:00:00.000Z'
 		},
-		{ name: 'todo-list', time: '2025-07-05T00:00:00.000Z' },
+		{
+			name: 'todo-list',
+			time: '2025-07-05T00:00:00.000Z',
+			update: '2026-12-12T00:00:00.000Z'
+		},
 		{ name: 'markdown-editor', time: '2025-09-20T00:00:00.000Z' },
 		{ name: 'text-summarizer', time: '2025-08-15T00:00:00.000Z' },
 		{

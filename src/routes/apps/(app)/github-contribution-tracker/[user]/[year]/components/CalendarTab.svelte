@@ -4,8 +4,10 @@
 	import { scaleThreshold } from 'd3-scale';
 	import { endOfInterval } from '@layerstack/utils';
 
+	import type { ComputedStats } from '../computed-stats';
+
 	let { computed, year } = $props<{
-		computed: any;
+		computed: ComputedStats;
 		year: string;
 	}>();
 
@@ -14,7 +16,10 @@
 	const lastDayOfYear = $derived(endOfInterval('year', firstDayOfYear));
 
 	const totalForYear = $derived(
-		computed.calendarData.reduce((sum: number, d: any) => sum + d.value, 0)
+		computed.calendarData.reduce(
+			(sum: number, d: ComputedStats['calendarData'][number]) => sum + d.value,
+			0
+		)
 	);
 </script>
 
@@ -96,17 +101,25 @@
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each computed.monthlyData as monthData, i (monthData.month)}
 			{@const monthIndex = i}
-			{@const monthDays = computed.calendarData.filter((d: any) => {
-				const date = new Date(d.date);
-				return date.getMonth() === monthIndex && date.getFullYear() === yearNum;
-			})}
-			{@const monthTotal = monthDays.reduce((sum: number, d: any) => sum + d.value, 0)}
+			{@const monthDays = computed.calendarData.filter(
+				(d: ComputedStats['calendarData'][number]) => {
+					const date = new Date(d.date);
+					return date.getMonth() === monthIndex && date.getFullYear() === yearNum;
+				}
+			)}
+			{@const monthTotal = monthDays.reduce(
+				(sum: number, d: ComputedStats['calendarData'][number]) => sum + d.value,
+				0
+			)}
 			{@const monthAvg = monthDays.length > 0 ? (monthTotal / monthDays.length).toFixed(1) : '0'}
 			{@const maxDay = monthDays.reduce(
-				(max: { value: number; date: string }, d: any) => (d.value > max.value ? d : max),
-				{ value: 0, date: '' }
+				(max: { value: number; date: Date }, d: ComputedStats['calendarData'][number]) =>
+					d.value > max.value ? d : max,
+				{ value: 0, date: new Date() }
 			)}
-			{@const activeDays = monthDays.filter((d: any) => d.value > 0).length}
+			{@const activeDays = monthDays.filter(
+				(d: ComputedStats['calendarData'][number]) => d.value > 0
+			).length}
 			<Card class="transition-all duration-200 hover:shadow-md">
 				<CardHeader class="pb-2">
 					<CardTitle class="text-sm font-bold">

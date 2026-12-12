@@ -7,8 +7,7 @@
 		GitBranch,
 		GitCommit,
 		GitPullRequest,
-		MessageSquare,
-		TriangleAlert
+		MessageSquare
 	} from '@lucide/svelte';
 	import RouteHead from '#lib/components/blocks/RouteHead.svelte';
 	import { Button } from '@/ui/button';
@@ -17,6 +16,7 @@
 	import * as Chart from '@/ui/chart';
 	import { format as formatDate, parseISO } from 'date-fns';
 	import type { ContributionData } from './+page.server';
+	import type { ComputedStats } from './computed-stats';
 
 	// Tab Components
 	import OverviewTab from './components/OverviewTab.svelte';
@@ -33,13 +33,13 @@
 	// Computed stats derived from load function data
 	const computed = $derived.by(() => computeStats(data.contributionData));
 
-	function computeStats(data: ContributionData) {
+	function computeStats(data: ContributionData): ComputedStats {
 		const totalContributions = data?.totalContributions ?? 0;
 		const stats = data?.stats;
 
 		// Process calendar data for heatmap visualization
 		const calendarData =
-			data?.contributions.map((d: any) => ({
+			data?.contributions.map((d) => ({
 				date: parseISO(d.date),
 				value: d.contributionCount,
 				color: d.color
@@ -47,7 +47,7 @@
 
 		// Monthly aggregation for bar chart
 		const months: Record<number, number> = {};
-		data?.contributions.forEach((contribution: any) => {
+		data?.contributions.forEach((contribution) => {
 			const date = new Date(contribution.date);
 			const month = date.getMonth();
 			months[month] = (months[month] || 0) + contribution.contributionCount;
@@ -63,7 +63,7 @@
 		const topRepositories = data?.repositories.slice(0, 10) ?? [];
 
 		const languages: Record<string, number> = {};
-		data?.repositories.forEach((repo: any) => {
+		data?.repositories.forEach((repo) => {
 			if (repo.primaryLanguage) {
 				const lang = repo.primaryLanguage.name;
 				languages[lang] = (languages[lang] || 0) + 1;
@@ -162,8 +162,7 @@
 			languageBreakdown,
 			contributionTypes,
 			insights,
-			contributionYears: data?.contributionYears ?? [],
-			streakStats: data?.streakStats
+			contributionYears: data?.contributionYears ?? []
 		};
 	}
 
@@ -190,23 +189,6 @@
 	keywords="github contributions, contribution tracking, activity heatmap, developer stats"
 	route="/apps/github-contribution-tracker/{username}/{year}"
 />
-
-<!-- Development Banner -->
-<div class="mx-auto my-4 max-w-6xl px-4">
-	<div
-		class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
-	>
-		<div class="flex items-center justify-between">
-			<div class="flex items-center gap-2">
-				<TriangleAlert class="h-5 w-5" />
-				<span class="font-medium">Development Mode</span>
-			</div>
-			<p class="text-sm">
-				This app is currently under development and may have bugs or incomplete features.
-			</p>
-		</div>
-	</div>
-</div>
 
 <!-- Header -->
 <div class="mx-auto my-8 max-w-6xl space-y-6 px-4">
@@ -323,24 +305,6 @@
 			</CardContent>
 		</Card>
 	</div>
-
-	<!-- Streak Stats -->
-	{#if computed.streakStats?.light || computed.streakStats?.dark}
-		<Card>
-			<CardContent class="p-4">
-				{#if computed.streakStats.light}
-					<div class="dark:hidden">
-						{@html computed.streakStats.light}
-					</div>
-				{/if}
-				{#if computed.streakStats.dark}
-					<div class="hidden dark:block">
-						{@html computed.streakStats.dark}
-					</div>
-				{/if}
-			</CardContent>
-		</Card>
-	{/if}
 </div>
 
 <!-- Main Content -->
