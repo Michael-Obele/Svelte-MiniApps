@@ -293,7 +293,20 @@ jobs:
           name: ${{ env.APP_SLUG }}-v${{ needs.release-build.outputs.version_name }}
           path: ./aab
 
+      - name: Check Play credentials
+        id: playcreds
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning title=Play upload skipped::PLAY_SERVICE_ACCOUNT_JSON secret is not set — skipping Google Play upload. Add the service account JSON secret to enable it."
+            echo "set=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload to Google Play (internal track)
+        if: steps.playcreds.outputs.set == 'true'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
