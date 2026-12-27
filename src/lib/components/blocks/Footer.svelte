@@ -41,7 +41,13 @@
 			links: [
 				{ href: '/apps', label: `All Apps`, badge: String(appCount) },
 				{ href: '/changelog', label: "What's New" },
-				{ href: '/', label: 'Home' }
+				{ href: '/', label: 'Home' },
+				{
+					href: 'https://github.com/Michael-Obele/Svelte-MiniApps/releases/download/android-latest/Svelte-MiniApps-android.apk',
+					label: 'Android App',
+					badge: 'APK',
+					external: true
+				}
 			]
 		},
 		{

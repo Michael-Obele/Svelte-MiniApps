@@ -7,7 +7,7 @@
 	export let yOffset = 6;
 	export let inViewMargin = '-50px';
 	export let blur = '6px';
-	export let id = crypto.randomUUID().slice(0, 8);
+	export let id = (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2, 10)).slice(0, 8);
 	export let once = false;
 	let defaultVariants = {
 		hidden: { opacity: 0, y: yOffset, filter: `blur(${blur})` },

@@ -38,7 +38,6 @@ msgid "<0/> Loading..."
 msgstr "<0/>読み込み中..."
 
 #: src/routes/apps/(app)/github-contribution-tracker/+page.svelte
-#: src/routes/apps/(app)/github-contribution-tracker/+page.svelte
 msgid "<0/> Track Contributions"
 msgstr "<0/> 貢献を追跡"
 
@@ -676,6 +675,7 @@ msgid "Beautiful & consistent icon toolkit made for designers and developers."
 msgstr "デザイナーと開発者向けに作られた、美しく一貫性のあるアイコンツールキット。"
 
 #: src/routes/about/Attributions.svelte
+#: src/routes/hire/+page.svelte
 msgid "Tailwind CSS"
 msgstr "Tailwind CSS"
 
@@ -1058,6 +1058,7 @@ msgstr "記事"
 
 #: src/lib/components/blocks/RouteHead.svelte
 #: src/routes/changelog/+page.svelte
+#: src/routes/hire/+page.svelte
 msgid "Michael Obele"
 msgstr "Michael Obele"
 
@@ -2009,14 +2010,18 @@ msgstr "オフラインインジケーターとインタラクションフィー
 #~ msgid "Svelte/SvelteKit"
 #~ msgstr "Svelte/SvelteKit"
 
-#~ msgid "Expert"
-#~ msgstr "エキスパート"
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Expert"
+msgstr "エキスパート"
 
 #~ msgid "SM"
 #~ msgstr "SM"
 
-#~ msgid "TypeScript"
-#~ msgstr "TypeScript"
+#: src/routes/hire/+page.svelte
+msgid "TypeScript"
+msgstr "TypeScript"
 
 #~ msgid "TS"
 #~ msgstr "TS"
@@ -2024,8 +2029,14 @@ msgstr "オフラインインジケーターとインタラクションフィー
 #~ msgid "React/Next.js"
 #~ msgstr "React/Next.js"
 
-#~ msgid "Advanced"
-#~ msgstr "上級"
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Advanced"
+msgstr "上級"
 
 #~ msgid "R"
 #~ msgstr "R"
@@ -2076,17 +2087,20 @@ msgstr "オフラインインジケーターとインタラクションフィー
 #~ msgstr "注目のプロジェクト"
 
 #: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
 msgid "VaultNote"
 msgstr "VaultNote"
 
 #~ msgid "A modern, secure, and open-source desktop application designed to be a productivity hub for professionals, developers, and power users. VaultNote integrates essential tools into a single, focused, and trustworthy environment."
 #~ msgstr "プロフェッショナル、開発者、パワーユーザー向けの生産性ハブとして設計された、モダンで安全なオープンソースのデスクトップアプリケーション。VaultNoteは、不可欠なツールを単一の集中化された信頼できる環境に統合します。"
 
-#~ msgid "Rust"
-#~ msgstr "Rust"
+#: src/routes/hire/+page.svelte
+msgid "Rust"
+msgstr "Rust"
 
-#~ msgid "Tauri"
-#~ msgstr "Tauri"
+#: src/routes/hire/+page.svelte
+msgid "Tauri"
+msgstr "Tauri"
 
 #~ msgid "Active Development"
 #~ msgstr "開発中"
@@ -2214,6 +2228,7 @@ msgstr "VaultNote"
 #: src/lib/components/blocks/Navbar.svelte
 #: src/routes/(auth)/profile/AccountSettingsList.svelte
 #: src/routes/(auth)/profile/UserProfileCard.svelte
+#: src/routes/hire/+page.svelte
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -2223,6 +2238,7 @@ msgstr "GitHub"
 #: src/lib/components/blocks/Footer.svelte
 #: src/lib/components/blocks/Footer.svelte
 #: src/routes/apps/(app)/word-counter/+page.svelte
+#: src/routes/hire/+page.svelte
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
@@ -2230,14 +2246,17 @@ msgstr "LinkedIn"
 #: src/lib/components/blocks/Footer.svelte
 #: src/lib/components/blocks/Navbar.svelte
 #: src/lib/components/blocks/Navbar.svelte
+#: src/routes/hire/+page.svelte
 msgid "Bluesky"
 msgstr "Bluesky"
 
 #~ msgid "Discord: michael_obele"
 #~ msgstr "Discord: michael_obele"
 
-#~ msgid "Discord"
-#~ msgstr "Discord"
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Discord"
+msgstr "Discord"
 
 #~ msgid "Featured Projects"
 #~ msgstr "注目のプロジェクト"
@@ -2315,9 +2334,8 @@ msgstr "以前にロードされたコンテンツを表示する"
 msgid "Use tools that don't require internet"
 msgstr "インターネットを必要としないツールを使用する"
 
-#: src/routes/apps/(app)/todo-list/+page.svelte
-msgid "This app is in beta. Features may be unstable or incomplete."
-msgstr "このアプリはベータ版です。機能は不安定または不完全な場合があります。"
+#~ msgid "This app is in beta. Features may be unstable or incomplete."
+#~ msgstr "このアプリはベータ版です。機能は不安定または不完全な場合があります。"
 
 #: src/lib/components/blocks/BlurInText.svelte
 msgid "Blur In"
@@ -2364,7 +2382,6 @@ msgid "Feedback"
 msgstr "フィードバック"
 
 #: src/lib/components/blocks/Footer.svelte
-#: src/routes/hire/+page.svelte
 msgid "Contact"
 msgstr "お問い合わせ"
 
@@ -4835,6 +4852,7 @@ msgstr "まだ治療セッションはありません。上から作成して開
 #: src/routes/apps/(app)/flash-text/history/+page.svelte
 #: src/routes/apps/(app)/medication-tracker/components/SessionManager.svelte
 #: src/routes/apps/(app)/scenario-tracker/components/OptionDetail.svelte
+#: src/routes/hire/+page.svelte
 msgid "Active"
 msgstr "アクティブ"
 
@@ -5239,6 +5257,9 @@ msgid "Phone Number"
 msgstr "電話番号"
 
 #: src/routes/apps/(app)/qr-code-generator/components/ContactInput.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
 msgid "Email"
 msgstr "メールアドレス"
 
@@ -6240,9 +6261,8 @@ msgstr "すべてリセット"
 msgid "Escape"
 msgstr "エスケープ"
 
-#: src/routes/apps/(app)/todo-list/+page.svelte
-msgid "Beta Version"
-msgstr "ベータ版"
+#~ msgid "Beta Version"
+#~ msgstr "ベータ版"
 
 #: src/routes/apps/(app)/todo-list/+page.svelte
 msgid "Todo List"
@@ -6425,15 +6445,11 @@ msgstr "コード変更を必要とせずに、翻訳可能な文字列を自動
 #~ "innovative solutions. Let's create something exceptional together!"
 #~ msgstr "コード以外にも、Svelteプロジェクトに貢献したり、開発者を指導したり、革新的なソリューションでコラボレーションするのが大好きです。一緒に特別な何かを作りましょう！"
 
-#: src/routes/apps/(app)/github-contribution-tracker/+page.svelte
-#: src/routes/apps/(app)/github-contribution-tracker/[user]/[year]/+page.svelte
-msgid "Development Mode"
-msgstr "開発モード"
+#~ msgid "Development Mode"
+#~ msgstr "開発モード"
 
-#: src/routes/apps/(app)/github-contribution-tracker/+page.svelte
-#: src/routes/apps/(app)/github-contribution-tracker/[user]/[year]/+page.svelte
-msgid "This app is currently under development and may have bugs or incomplete features."
-msgstr "このアプリは現在開発中であり、バグや未完成の機能が含まれている可能性があります。"
+#~ msgid "This app is currently under development and may have bugs or incomplete features."
+#~ msgstr "このアプリは現在開発中であり、バグや未完成の機能が含まれている可能性があります。"
 
 #~ msgid "LayerChart Test Page"
 #~ msgstr ""
@@ -9814,9 +9830,8 @@ msgstr "Svelteで構築 · GitHubでオープンソース"
 msgid "Browse the full list <0/>"
 msgstr "全リストを表示 <0/>"
 
-#: src/lib/components/home/FinalCTA.svelte
-msgid "Free, offline, and open source. You can also <0>read the code on GitHub</0> or <1>hire me</1> to build the next one."
-msgstr "無料、オフライン、オープンソース。また、<0>GitHubでコードを読む</0>か、<1>私を雇う</1>ことで次のアプリを構築することもできます。"
+#~ msgid "Free, offline, and open source. You can also <0>read the code on GitHub</0> or <1>hire me</1> to build the next one."
+#~ msgstr "無料、オフライン、オープンソース。また、<0>GitHubでコードを読む</0>か、<1>私を雇う</1>ことで次のアプリを構築することもできます。"
 
 #: src/lib/components/home/AppsSection.svelte
 msgid "From tracking a budget to sharing an expiring note — pick a tool, get to work in one click."
@@ -10246,18 +10261,19 @@ msgstr "すべてのアプリ"
 msgid "Hiring inquiry"
 msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid ""
-"Hi Michael,\n"
-"\n"
-"I would like to talk about a project.\n"
-"\n"
-"Project type:\n"
-"Timeline:\n"
-"\n"
-"— "
-msgstr ""
+#~ msgid ""
+#~ "Hi Michael,\n"
+#~ "\n"
+#~ "I would like to talk about a project.\n"
+#~ "\n"
+#~ "Project type:\n"
+#~ "Timeline:\n"
+#~ "\n"
+#~ "— "
+#~ msgstr ""
 
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
 #: src/routes/hire/+page.svelte
 msgid "Svelte-MiniApps"
 msgstr ""
@@ -10295,9 +10311,8 @@ msgstr ""
 #~ msgid "VAULTNOTE"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Secure desktop productivity hub — markdown editor, clipboard manager, zero-knowledge password vault — in Rust + Tauri."
-msgstr ""
+#~ msgid "Secure desktop productivity hub — markdown editor, clipboard manager, zero-knowledge password vault — in Rust + Tauri."
+#~ msgstr ""
 
 #~ msgid "RUST"
 #~ msgstr ""
@@ -10317,9 +10332,8 @@ msgstr ""
 #~ msgid "SHADCN-SVELTE MCP"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "MCP server and tooling that gives AI agents the shadcn-svelte component docs and developer utilities."
-msgstr ""
+#~ msgid "MCP server and tooling that gives AI agents the shadcn-svelte component docs and developer utilities."
+#~ msgstr ""
 
 #~ msgid "MCP"
 #~ msgstr ""
@@ -10333,9 +10347,8 @@ msgstr ""
 #~ msgid "SVELTEKIT-API-GEN"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Automatically generate OpenAPI 3.0 specs from your SvelteKit server endpoints using JSDoc @swagger annotations."
-msgstr ""
+#~ msgid "Automatically generate OpenAPI 3.0 specs from your SvelteKit server endpoints using JSDoc @swagger annotations."
+#~ msgstr ""
 
 #~ msgid "SHIPPED"
 #~ msgstr ""
@@ -10346,9 +10359,8 @@ msgstr ""
 #~ msgid "CINDER"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "High-performance, self-hosted web scraping API built with Go. 23 commits in August 2026 alone."
-msgstr ""
+#~ msgid "High-performance, self-hosted web scraping API built with Go. 23 commits in August 2026 alone."
+#~ msgstr ""
 
 #~ msgid "GO"
 #~ msgstr ""
@@ -10419,37 +10431,30 @@ msgstr ""
 #~ msgid "WK {0} · {1} COMMITS"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Hire Michael — Full-Stack Engineer | Svelte Mini Apps"
-msgstr ""
+#~ msgid "Hire Michael — Full-Stack Engineer | Svelte Mini Apps"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Full-stack engineer shipping web, desktop, mobile and AI tooling — Svelte 5, TypeScript, Rust, Go. Open to freelance, contract and collaboration."
-msgstr ""
+#~ msgid "Full-stack engineer shipping web, desktop, mobile and AI tooling — Svelte 5, TypeScript, Rust, Go. Open to freelance, contract and collaboration."
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> BACK TO HOME"
-msgstr ""
+#~ msgid "<0/> BACK TO HOME"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> SVELTE HACK 2025 WINNER"
-msgstr ""
+#~ msgid "<0/> SVELTE HACK 2025 WINNER"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> AVAILABLE NOW"
-msgstr ""
+#~ msgid "<0/> AVAILABLE NOW"
+#~ msgstr ""
 
 #: src/routes/hire/+page.svelte
 msgid "Intro"
 msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "PERSONAL SHIPPING MACHINE"
-msgstr ""
+#~ msgid "PERSONAL SHIPPING MACHINE"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "MICHAEL OBELE <0>v2026.08</0>"
-msgstr ""
+#~ msgid "MICHAEL OBELE <0>v2026.08</0>"
+#~ msgstr ""
 
 #~ msgid ""
 #~ "Full-stack engineer. I build fast, verifiable software across every surface — web apps,\n"
@@ -10457,46 +10462,35 @@ msgstr ""
 #~ "freelance, contract and collaboration."
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-#: src/routes/hire/+page.svelte
-msgid "<0/> START A SESSION <1/>"
-msgstr ""
+#~ msgid "<0/> START A SESSION <1/>"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "VIEW BANKS"
-msgstr ""
+#~ msgid "VIEW BANKS"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "SHIPPING TEMPO"
-msgstr ""
+#~ msgid "SHIPPING TEMPO"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "CONTRIB / 12 MO"
-msgstr ""
+#~ msgid "CONTRIB / 12 MO"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "PUBLIC REPOS"
-msgstr ""
+#~ msgid "PUBLIC REPOS"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "LIVE FROM API"
-msgstr ""
+#~ msgid "LIVE FROM API"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "LAST COMMIT"
-msgstr ""
+#~ msgid "LAST COMMIT"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "SVELTE-MINIAPPS"
-msgstr ""
+#~ msgid "SVELTE-MINIAPPS"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "* CONTRIBUTION COUNT VERIFIED 2026-08-09"
-msgstr ""
+#~ msgid "* CONTRIBUTION COUNT VERIFIED 2026-08-09"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "16-WEEK SHIPPING LOG"
-msgstr ""
+#~ msgid "16-WEEK SHIPPING LOG"
+#~ msgstr ""
 
 #~ msgid "SIGNAL LOST"
 #~ msgstr ""
@@ -10504,145 +10498,112 @@ msgstr ""
 #~ msgid "LIVE FROM GITHUB"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Stop the chase light"
-msgstr ""
+#~ msgid "Stop the chase light"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Start the chase light"
-msgstr ""
+#~ msgid "Start the chase light"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> STOP"
-msgstr ""
+#~ msgid "<0/> STOP"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> PLAY"
-msgstr ""
+#~ msgid "<0/> PLAY"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "SIGNAL LOST — LIVE FEED UNAVAILABLE"
-msgstr ""
+#~ msgid "SIGNAL LOST — LIVE FEED UNAVAILABLE"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Weekly commit log"
-msgstr ""
+#~ msgid "Weekly commit log"
+#~ msgstr ""
 
-#. 0: i + 1; 1: lit ? w.commits \\: 0
-#: src/routes/hire/+page.svelte
-msgid "Week {0}: {1} commits"
-msgstr ""
+#~ msgid "Week {0}: {1} commits"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "STEPS 1–4 RED · 5–8 ORANGE · 9–12 YELLOW · 13–16 WHITE"
-msgstr ""
+#~ msgid "STEPS 1–4 RED · 5–8 ORANGE · 9–12 YELLOW · 13–16 WHITE"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "CLICK A STEP TO INSPECT"
-msgstr ""
+#~ msgid "CLICK A STEP TO INSPECT"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Spec sheet"
-msgstr ""
+#~ msgid "Spec sheet"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "SPEC SHEET"
-msgstr ""
+#~ msgid "SPEC SHEET"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "MODEL"
-msgstr ""
+#~ msgid "MODEL"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Full-stack software engineer"
-msgstr ""
+#~ msgid "Full-stack software engineer"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "DAY JOB"
-msgstr ""
+#~ msgid "DAY JOB"
+#~ msgstr ""
 
 #: src/routes/hire/+page.svelte
 msgid "Network engineer"
 msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "BUILDS"
-msgstr ""
+#~ msgid "BUILDS"
+#~ msgstr ""
 
 #~ msgid ""
 #~ "Web apps · desktop (Tauri) · mobile (Capacitor) · libraries · Vite plugins · MCP servers\n"
 #~ "· backend services (Go)"
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "CORE STACK"
-msgstr ""
+#~ msgid "CORE STACK"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Svelte 5 · TypeScript · Rust · Go · Bun"
-msgstr ""
+#~ msgid "Svelte 5 · TypeScript · Rust · Go · Bun"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "LICENSE"
-msgstr ""
+#~ msgid "LICENSE"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "MIT — everything I build is open source"
-msgstr ""
+#~ msgid "MIT — everything I build is open source"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "RESPONSE"
-msgstr ""
+#~ msgid "RESPONSE"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Replies within 24 hours"
-msgstr ""
+#~ msgid "Replies within 24 hours"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Featured projects"
-msgstr ""
+#~ msgid "Featured projects"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "PATTERN BANKS"
-msgstr ""
+#~ msgid "PATTERN BANKS"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "137 REPOS ON GITHUB <0/>"
-msgstr ""
+#~ msgid "137 REPOS ON GITHUB <0/>"
+#~ msgstr ""
 
-#. 0: project.name
-#: src/routes/hire/+page.svelte
-msgid "Open {0} on GitHub"
-msgstr ""
+#~ msgid "Open {0} on GitHub"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Skills"
-msgstr ""
+#~ msgid "Skills"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "INSTRUMENT TRACKS"
-msgstr ""
+#~ msgid "INSTRUMENT TRACKS"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "PATCH BAY"
-msgstr ""
+#~ msgid "PATCH BAY"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Start a session"
-msgstr ""
+#~ msgid "Start a session"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "READY TO RUN?"
-msgstr ""
+#~ msgid "READY TO RUN?"
+#~ msgstr ""
 
 #~ msgid ""
 #~ "Freelance, contract, collaboration or mentoring — send a short note about your project\n"
 #~ "and I will get back to you within 24 hours."
 #~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "<0/> REPLIES WITHIN 24 HOURS"
-msgstr ""
+#~ msgid "<0/> REPLIES WITHIN 24 HOURS"
+#~ msgstr ""
 
 #: src/routes/apps/(app)/github-contribution-tracker/[user]/[year]/+page.svelte
 msgid "Avg Per Day"
@@ -10905,17 +10866,14 @@ msgstr ""
 msgid "Your internet connection has been restored. You can now access all features and continue using the application."
 msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Full-stack engineer. I build fast, verifiable software across every surface — web apps, desktop with Tauri, mobile with Capacitor, libraries, plugins and MCP servers. Open to freelance, contract and collaboration."
-msgstr ""
+#~ msgid "Full-stack engineer. I build fast, verifiable software across every surface — web apps, desktop with Tauri, mobile with Capacitor, libraries, plugins and MCP servers. Open to freelance, contract and collaboration."
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Web apps · desktop (Tauri) · mobile (Capacitor) · libraries · Vite plugins · MCP servers · backend services (Go)"
-msgstr ""
+#~ msgid "Web apps · desktop (Tauri) · mobile (Capacitor) · libraries · Vite plugins · MCP servers · backend services (Go)"
+#~ msgstr ""
 
-#: src/routes/hire/+page.svelte
-msgid "Freelance, contract, collaboration or mentoring — send a short note about your project and I will get back to you within 24 hours."
-msgstr ""
+#~ msgid "Freelance, contract, collaboration or mentoring — send a short note about your project and I will get back to you within 24 hours."
+#~ msgstr ""
 
 #: src/lib/components/blocks/NukeButton.svelte
 msgid "Failed to clear cache completely"
@@ -11925,4 +11883,526 @@ msgstr ""
 #. 0: formatFileSize(maxFileSize)
 #: src/routes/apps/(app)/flash-text/+page.svelte
 msgid "Up to {0} per file (no account needed)"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "All work"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Web app"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte-MiniApps-sv4"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Mobile app"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Backend / API"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "AI tooling"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte / SvelteKit"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps, VaultNote, sveltekit-api-gen"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps, shadcn-svelte MCP"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Network engineering"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Day job"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Go"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Cinder"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Node / Bun"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps (Bun-built, CI-released)"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Prisma / PostgreSQL"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "DevOps / CI-CD"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Working"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps Android releases"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte MiniApps, this site"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Builds"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Web apps · desktop (Tauri) · mobile (Capacitor) · libraries · plugins · MCP servers · backend services (Go)"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "License"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "MIT. Everything built here is open source."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Response"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Replies within 24 hours."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Engagements"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Freelance, contract, collaboration, mentoring."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "All featured projects and more"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Profile and history"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Dev.to"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Writing and notes"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "No description yet."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "On GitHub"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Live GitHub proof is unavailable right now."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Live proof: "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Hiring inquiry - "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Hi Michael,"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "I would like to talk about a project."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "I am hiring for "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Closest shipped work: "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Project type:"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Timeline:"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "I saw your "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Michael Obele - full-stack engineer (Svelte 5, TypeScript, Rust, Go, Tauri, Capacitor)"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Email: "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Open to freelance, contract, and collaboration. Everything built is open source (MIT)."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Featured work:"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Stack keywords: "
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Hire Michael - Full-Stack Engineer | Svelte Mini Apps"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Full-stack engineer shipping web, desktop, mobile and AI tooling - Svelte 5, TypeScript, Rust, Go. Open to freelance, contract and collaboration. Replies within 24 hours."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Available now · replies <24h"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Email Michael"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Svelte Mini Apps"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Brief copied"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Copy vendor brief"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Start a conversation <1/>"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Vendor brief copied to clipboard"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Copy failed. Open the brief preview and copy the text manually."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Copy failed. Open the preview below and copy the text manually."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Preview the brief before you copy it"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Full-stack engineer — web, desktop, mobile, and developer tools"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "I build and ship software across every surface: web apps with SvelteKit, desktop apps with Tauri, mobile apps with Capacitor, plus libraries, plugins, and MCP servers other developers use. Everything is open source."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Live GitHub receipts"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Shipping right now, not someday"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Verify on GitHub <1/>"
+msgstr ""
+
+#. 0: weeks.length
+#: src/routes/hire/+page.svelte
+msgid ", last {0} weeks"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Unavailable"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "All public repos, live from GitHub"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Activity feed unavailable right now"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Commits<0/>"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Last commit"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Most recent public commit, any repo"
+msgstr ""
+
+#. 0: followers
+#: src/routes/hire/+page.svelte
+msgid "Plus {0} followers"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "All open source"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Public repositories"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Total, live from GitHub"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Fallback value until GitHub answers"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Svelte-MiniApps commits"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Oldest week"
+msgstr ""
+
+#. 0: weeks[weeks.length - 1]?.commits ?? 0; 1: plural( weeks[weeks.length - 1]?.commits ?? 0 )
+#: src/routes/hire/+page.svelte
+msgid "Most recent week: {0} commit{1}"
+msgstr ""
+
+#. 0: weeks.length
+#: src/routes/hire/+page.svelte
+msgid "Weekly commits, last {0} weeks"
+msgstr ""
+
+#. 0: commits16; 1: weeks.length; 2: weeks[weeks.length - 1]?.commits ?? 0
+#: src/routes/hire/+page.svelte
+msgid "{0} commits across {1} weeks. Most recent week had {2} commits."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Weekly activity is unavailable right now. The project links below still work, and a refresh usually brings it back."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "What are you hiring for"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Hiring need"
+msgstr ""
+
+#. 0: liveProjects.length
+#: src/routes/hire/+page.svelte
+msgid "Showing all {0} featured projects."
+msgstr ""
+
+#. 0.0: matchedProjects.length; 0.1: liveProjects.length; 0: matchedProjects .map((p) => p.name) .join(', ')
+#: src/routes/hire/+page.svelte
+msgid "<0>{0} of {1}</0> projects match <1/>: {0}."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "What are you hiring for?"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Pick one. Matching projects move to the top and the email buttons draft themselves around that need. Nothing is hidden."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Most-starred repositories"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Top repositories did not load just now. Refresh in a moment, or browse GitHub directly from the link in the header."
+msgstr ""
+
+#. 0: activeNeed.label.toLowerCase()
+#: src/routes/hire/+page.svelte
+msgid "Match for {0}"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "<0/> Ask about this project"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "View on GitHub <0/>"
+msgstr ""
+
+#. 0: publicRepos
+#: src/routes/hire/+page.svelte
+msgid "of {0} public repos"
+msgstr ""
+
+#. 0: sortedProjects.length
+#: src/routes/hire/+page.svelte
+msgid "Top {0} most-starred repositories<0/>."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Browse all repositories <0/>"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Skills with proof"
+msgstr ""
+
+#. 0: skill.proof
+#: src/routes/hire/+page.svelte
+msgid "Proof: {0}"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Skills, with proof"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Every skill names the shipped work behind it."
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+#: src/routes/hire/+page.svelte
+msgid "Practical details"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Contact channels"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Other ways to reach me"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Start a conversation"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Copy vendor brief instead"
+msgstr ""
+
+#. 0: EMAIL
+#: src/routes/hire/+page.svelte
+msgid "<0/> Email {0}"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Have a project in mind?"
+msgstr ""
+
+#: src/routes/hire/+page.svelte
+msgid "Send a short note about what you are building and when you need it. The email opens prefilled with the proof above, so you only add your project details."
+msgstr ""
+
+#: src/lib/components/blocks/Footer.svelte
+msgid "Android App"
+msgstr ""
+
+#: src/lib/components/home/FinalCTA.svelte
+msgid "Free, offline, and open source. You can also <0>read the code on GitHub</0> , <1>get the Android app</1> or <2>hire me</2> to build the next one."
+msgstr ""
+
+#: src/lib/components/home/Hero.svelte
+msgid "Prefer your phone? <0><0/> Get the Android app <1/></0>"
+msgstr ""
+
+#. 0: displayText
+#: src/lib/components/todo/todo-item.svelte
+msgid "Mark \"{0}\" as not completed"
+msgstr ""
+
+#. 0: displayText
+#: src/lib/components/todo/todo-item.svelte
+msgid "Mark \"{0}\" as completed"
+msgstr ""
+
+#: src/lib/components/todo/todo-item.svelte
+msgid "Move todo to next column"
+msgstr ""
+
+#: src/routes/apps/(app)/github-contribution-tracker/+page.svelte
+msgid "Enter a valid GitHub username (letters, numbers, single hyphens; no spaces)."
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Save column title"
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Cancel editing column title"
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Edit column title"
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Delete column"
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Save new todo"
+msgstr ""
+
+#: src/routes/apps/(app)/todo-list/+page.svelte
+msgid "Cancel adding todo"
 msgstr ""

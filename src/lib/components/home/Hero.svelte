@@ -21,7 +21,7 @@ the redundant "look at all the apps" messaging from above the fold.
 <script lang="ts">
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
-	import { ArrowRight, Play, Check, Zap, Lock, Github, Trophy } from '@lucide/svelte';
+	import { ArrowRight, Play, Check, Zap, Lock, Github, Trophy, Smartphone } from '@lucide/svelte';
 	import Svelte from '#lib/assets/svelte.svelte';
 	import { onMount } from 'svelte';
 
@@ -124,6 +124,20 @@ the redundant "look at all the apps" messaging from above the fold.
 						Try one right now
 					</a>
 				</div>
+
+				<p class="text-muted-foreground text-sm">
+					Prefer your phone?
+					<a
+						href="https://github.com/Michael-Obele/Svelte-MiniApps/releases/download/android-latest/Svelte-MiniApps-android.apk"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-primary focus-visible:ring-ring ml-1 inline-flex min-h-11 items-center gap-1.5 font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+					>
+						<Smartphone class="size-4" aria-hidden="true" />
+						Get the Android app
+						<ArrowRight class="size-3.5" aria-hidden="true" />
+					</a>
+				</p>
 
 				<!-- Login-aware greeting for returning users (kept for personal touch). -->
 				{#if data?.user?.username}

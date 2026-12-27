@@ -639,7 +639,7 @@
 			</p>
 			<div class="border-border bg-card mt-4 overflow-hidden rounded-xl border">
 				<ul class="divide-border divide-y">
-					{#each SKILLS as skill (skill.name)}
+					{#each SKILLS as skill, idx (idx)}
 						<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 sm:px-5">
 							<span class="font-medium">{skill.name}</span>
 							<Badge variant="secondary">{skill.level}</Badge>
@@ -654,7 +654,7 @@
 			<h2 class="text-xl font-semibold">Practical details</h2>
 			<div class="border-border bg-card mt-4 rounded-xl border px-4 sm:px-5">
 				<dl class="divide-border divide-y">
-					{#each SPEC_FACTS as [term, def] (term)}
+					{#each SPEC_FACTS as [term, def], idx (idx)}
 						<div class="grid gap-1 py-3 sm:grid-cols-3 sm:gap-4">
 							<dt class="text-muted-foreground text-sm font-medium">{term}</dt>
 							<dd class="text-sm sm:col-span-2">{def}</dd>
@@ -667,7 +667,7 @@
 		<section class="pb-10" aria-label="Contact channels">
 			<h2 class="text-xl font-semibold">Other ways to reach me</h2>
 			<ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-				{#each CHANNELS as channel (channel.label)}
+				{#each CHANNELS as channel, idx (idx)}
 					<li>
 						<a
 							href={channel.label === 'Email' ? mainMailto : channel.href}
