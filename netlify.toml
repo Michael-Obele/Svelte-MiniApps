@@ -1,5 +1,5 @@
 [build]
-  command = "bunx prisma db push && bun run build"
+  command = "bun run build"
 
 [build.environment]
   NODE_OPTIONS = "--max-old-space-size=4096"
